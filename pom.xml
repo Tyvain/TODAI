@@ -32,6 +32,17 @@
             <version>${vaadin.version}</version>
         </dependency>
 
+        <!-- Persistence: Spring Data JPA + H2 database -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- Optional: development convenience -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

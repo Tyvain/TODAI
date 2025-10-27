@@ -1,5 +1,7 @@
 package com.example.todai.ui;
 
+import com.example.todai.data.Todo;
+import com.example.todai.data.TodoService;
 import com.example.todai.ui.components.TodoItem;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.Shortcuts;
@@ -15,13 +17,13 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Todo")
 public class TodoView extends VerticalLayout {
+
+    private final TodoService todoService;
 
     private final TextField newTaskField = new TextField();
     private final Button addButton = new Button("Add", new Icon(VaadinIcon.PLUS));
@@ -30,9 +32,9 @@ public class TodoView extends VerticalLayout {
     private final Button clearCompleted = new Button("Clear completed");
     private final VerticalLayout listContainer = new VerticalLayout();
 
-    private final List<TodoItem> items = new ArrayList<>();
+    public TodoView(TodoService todoService) {
+        this.todoService = todoService;
 
-    public TodoView() {
         addClassName("todo-view");
         setSizeFull();
         setPadding(false);
@@ -41,6 +43,7 @@ public class TodoView extends VerticalLayout {
         configureList();
         configureFooter();
 
+        refreshList();
         updateFooter();
     }
 
@@ -59,7 +62,10 @@ public class TodoView extends VerticalLayout {
         header.expand(newTaskField);
 
         filterTabs.setWidthFull();
-        filterTabs.addSelectedChangeListener(e -> applyFilter());
+        filterTabs.addSelectedChangeListener(e -> {
+            refreshList();
+            updateFooter();
+        });
 
         add(header, filterTabs);
     }
@@ -77,11 +83,8 @@ public class TodoView extends VerticalLayout {
 
         clearCompleted.getElement().getThemeList().add("tertiary");
         clearCompleted.addClickListener(e -> {
-            var completed = items.stream().filter(TodoItem::isCompleted).collect(Collectors.toList());
-            completed.forEach(item -> {
-                items.remove(item);
-                listContainer.remove(item);
-            });
+            todoService.clearCompleted();
+            refreshList();
             updateFooter();
         });
 
@@ -97,45 +100,55 @@ public class TodoView extends VerticalLayout {
             return;
         }
 
-        TodoItem item = new TodoItem(text);
-        items.add(item);
-        listContainer.add(item);
+        Todo saved = todoService.create(text);
         newTaskField.clear();
-
-        // React to item changes
-        item.addDeleteListener(e -> {
-            items.remove(item);
-            listContainer.remove(item);
-            updateFooter();
-        });
-        item.onCompletedChange(v -> {
-            applyFilter();
-            updateFooter();
-        });
-
-        applyFilter();
+        addItemComponent(saved);
         updateFooter();
     }
 
     private void updateFooter() {
-        long remaining = items.stream().filter(i -> !i.isCompleted()).count();
+        long remaining = todoService.countActive();
         itemsLeft.setText(remaining + (remaining == 1 ? " item left" : " items left"));
     }
 
-    private void applyFilter() {
+    private void refreshList() {
+        listContainer.removeAll();
         Tab selectedTab = filterTabs.getSelectedTab();
         String selected = selectedTab != null ? selectedTab.getLabel() : "All";
-
-        listContainer.removeAll();
+        List<Todo> data;
         switch (selected) {
             case "Active":
-                items.stream().filter(i -> !i.isCompleted()).forEach(listContainer::add);
+                data = todoService.findActive();
                 break;
             case "Completed":
-                items.stream().filter(TodoItem::isCompleted).forEach(listContainer::add);
+                data = todoService.findCompleted();
                 break;
             default:
-                items.forEach(listContainer::add);
+                data = todoService.findAll();
         }
+        data.forEach(this::addItemComponent);
+    }
+
+    private void addItemComponent(Todo t) {
+        TodoItem item = new TodoItem(t.getText());
+        item.setCompleted(t.isCompleted());
+
+        // React to item changes and persist
+        item.addDeleteListener(e -> {
+            todoService.delete(t.getId());
+            listContainer.remove(item);
+            updateFooter();
+        });
+        item.onCompletedChange(v -> {
+            todoService.setCompleted(t.getId(), v);
+            // For filters, re-apply to hide/show as needed
+            refreshList();
+            updateFooter();
+        });
+        item.onTextChange(newText -> {
+            todoService.updateText(t.getId(), newText);
+        });
+
+        listContainer.add(item);
     }
 }
