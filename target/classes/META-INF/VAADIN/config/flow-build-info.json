@@ -1,0 +1,18 @@
+{
+  "productionMode" : false,
+  "eagerServerLoad" : false,
+  "npmFolder" : "C:\\Users\\Sylvain\\projet\\todai",
+  "node.version" : "v22.17.0",
+  "node.download.root" : "https://nodejs.org/dist/",
+  "frontendFolder" : "C:\\Users\\Sylvain\\projet\\todai\\.\\frontend",
+  "connect.javaSourceFolder" : "C:\\Users\\Sylvain\\projet\\todai\\src\\main\\java",
+  "javaResourceFolder" : "C:\\Users\\Sylvain\\projet\\todai\\src\\main\\resources",
+  "connect.applicationProperties" : "C:\\Users\\Sylvain\\projet\\todai\\src\\main\\resources\\application.properties",
+  "connect.openApiFile" : "C:\\Users\\Sylvain\\projet\\todai\\target\\generated-resources\\openapi.json",
+  "project.frontend.generated" : "C:\\Users\\Sylvain\\projet\\todai\\.\\frontend\\generated",
+  "pnpm.enable" : false,
+  "bun.enable" : false,
+  "require.home.node" : false,
+  "build.folder" : "target",
+  "react.enable" : true
+}

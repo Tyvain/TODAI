@@ -1,0 +1,18 @@
+{
+  "frontendFolder": "C:/Users/Sylvain/projet/todai/./frontend",
+  "themeFolder": "themes",
+  "themeResourceFolder": "C:/Users/Sylvain/projet/todai/./frontend/generated/jar-resources",
+  "staticOutput": "C:/Users/Sylvain/projet/todai/target/classes/META-INF/VAADIN/webapp/VAADIN/static",
+  "generatedFolder": "generated",
+  "statsOutput": "C:\\Users\\Sylvain\\projet\\todai\\target\\classes\\META-INF\\VAADIN\\config",
+  "frontendBundleOutput": "C:\\Users\\Sylvain\\projet\\todai\\target\\classes\\META-INF\\VAADIN\\webapp",
+  "devBundleOutput": "C:/Users/Sylvain/projet/todai/target/dev-bundle/webapp",
+  "devBundleStatsOutput": "C:/Users/Sylvain/projet/todai/target/dev-bundle/config",
+  "i18nOutput": "target/classes/vaadin-i18n",
+  "jarResourcesFolder": "C:/Users/Sylvain/projet/todai/./frontend/generated/jar-resources",
+  "themeName": "todai",
+  "clientServiceWorkerSource": "C:\\Users\\Sylvain\\projet\\todai\\target\\sw.ts",
+  "pwaEnabled": true,
+  "offlineEnabled": true,
+  "offlinePath": "'.'"
+}
