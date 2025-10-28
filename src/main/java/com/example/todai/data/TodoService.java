@@ -54,4 +54,8 @@ public class TodoService {
     public void clearCompleted() {
         repository.deleteByCompleted(true);
     }
+
+    public java.util.Optional<Todo> findById(Long id) {
+        return repository.findById(id);
+    }
 }

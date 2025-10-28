@@ -1,8 +1,12 @@
+C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\api\dto\CreateTodoRequest.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\data\TodoService.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\data\TodoRepository.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\ui\MainLayout.java
+C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\api\TodoController.java
+C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\api\dto\UpdateTodoRequest.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\AppShell.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\data\Todo.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\Application.java
+C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\api\dto\TodoDto.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\ui\TodoView.java
 C:\Users\Sylvain\projet\todai\src\main\java\com\example\todai\ui\components\TodoItem.java
